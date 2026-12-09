@@ -6,7 +6,7 @@ description: Build, install locally, publish, monitor, or verify keyenv-macos re
 # Build Release
 
 Read and apply the shared `$private-skills_release-workflow` skill at
-`${CODEX_HOME:-$HOME/.codex}/skills/private-skills/private-skills_release-workflow/SKILL.md` before execution.
+`$HOME/.agents/skills/private-skills_release-workflow/SKILL.md` before execution.
 It owns common preflight, publication safeguards, `$private-skills_push` integration,
 workflow monitoring, verification, and reporting. The rules below are this
 project's adapter; they retain its invocation default and required gates.

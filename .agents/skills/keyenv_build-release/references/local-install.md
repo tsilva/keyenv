@@ -20,7 +20,7 @@ uv export --locked --config-file uv.toml --no-default-groups --no-emit-project \
   --output-file "$KEYENV_INSTALL_DIR/constraints.txt"
 KEYENV_INSTALL_PYTHON="$(pwd)/.venv/bin/python"
 uv --no-config tool install --offline --force --no-build \
-  --exclude-newer '7 days' --keyring-provider disabled \
+  --exclude-newer '48 hours' --keyring-provider disabled \
   --python "$KEYENV_INSTALL_PYTHON" \
   --constraints "$KEYENV_INSTALL_DIR/constraints.txt" \
   "$KEYENV_DIST_DIR/keyenv_macos-<version>-py3-none-any.whl"

@@ -30,7 +30,7 @@ For isolated offline builds and artifact audits, follow `docs/development.md`.
 
 ## Release skill
 
-Use `$keyenv_build-release` at `.codex/skills/keyenv_build-release/SKILL.md` for release
+Use `$keyenv_build-release` at `.agents/skills/keyenv_build-release/SKILL.md` for release
 artifacts, local installation, publishing a new `keyenv-macos` version, or
 verifying an existing release. It builds in GitHub Actions and covers macOS validation, privacy checks,
 version consistency, tag-triggered GitHub Actions publication, and verification
@@ -40,6 +40,6 @@ does not authorize publication. Every authorized push must also use `$private-sk
 ## Shared release procedure
 
 The project `keyenv_build-release` skill composes `$private-skills_release-workflow` from
-`~/.codex/skills/private-skills/private-skills_release-workflow/SKILL.md`.
+`~/.agents/skills/private-skills_release-workflow/SKILL.md`.
 Read both for release work; keep project commands, version policy, artifact
 requirements, and approval gates in the project adapter.
