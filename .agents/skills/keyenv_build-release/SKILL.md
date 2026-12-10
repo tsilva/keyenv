@@ -72,7 +72,7 @@ with no stated outcome prepares artifacts; clarify before publishing.
    Review the lock diff: this operation should change the root package version,
    preserving pinned dependency versions and the protections in `uv.toml`.
    Resolve unexpected dependency changes before continuing. Do not use
-   `--upgrade`, weaken the seven-day cutoff, or remove security constraints.
+   `--upgrade`, weaken the 24-hour cutoff, or remove security constraints.
 
 ## Validate and build in Actions
 

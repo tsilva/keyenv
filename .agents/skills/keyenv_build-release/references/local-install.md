@@ -20,7 +20,7 @@ uv export --locked --config-file uv.toml --no-default-groups --no-emit-project \
   --output-file "$KEYENV_INSTALL_DIR/constraints.txt"
 KEYENV_INSTALL_PYTHON="$(pwd)/.venv/bin/python"
 uv --no-config tool install --offline --force --no-build \
-  --exclude-newer '48 hours' --keyring-provider disabled \
+  --exclude-newer '24 hours' --keyring-provider disabled \
   --python "$KEYENV_INSTALL_PYTHON" \
   --constraints "$KEYENV_INSTALL_DIR/constraints.txt" \
   "$KEYENV_DIST_DIR/keyenv_macos-<version>-py3-none-any.whl"
@@ -29,7 +29,7 @@ uv --no-config tool install --offline --force --no-build \
 Replace `<version>` with the validated package version before running. The tool
 installer uses `--no-config` because project dependency constraints can include
 packages unrelated to the installed runtime. Exact exported runtime pins and the
-explicit seven-day cutoff preserve the lock's protections; offline mode avoids
+explicit 24-hour cutoff preserve the lock's protections; offline mode avoids
 fetching replacement dependencies or authenticating with package indexes.
 If the wheel or its pinned dependencies are unavailable, report that prerequisite
 instead of relaxing the lock or silently selecting different versions.
