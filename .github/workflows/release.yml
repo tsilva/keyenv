@@ -39,13 +39,11 @@ jobs:
             [[ "$REQUESTED" =~ ^[0-9a-f]{40}$ ]]
             git merge-base --is-ancestor "$REQUESTED" origin/main
           fi
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: tsilva/.github/.github/actions/setup-python-uv@e71116ed5867caa6f424a642af8f25838f486767
         with:
           python-version: "3.14"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-        with:
-          enable-cache: true
-          version: "0.11.13"
+          uv-version: "0.11.13"
+          enable-cache: "true"
       - name: Verify tag version
         if: github.event_name == 'push'
         run: |

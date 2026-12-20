@@ -116,9 +116,14 @@ class WorkflowSecurityTests(unittest.TestCase):
             lines = path.read_text(encoding="utf-8").splitlines()
             for index, line in enumerate(lines):
                 match = USES_PATTERN.match(line)
-                if match is None or not match.group(1).startswith(
-                    "astral-sh/setup-uv@"
-                ):
+                if match is None:
+                    continue
+                target = match.group(1).split("@", 1)[0]
+                if target == "astral-sh/setup-uv":
+                    field = "version"
+                elif target == "tsilva/.github/.github/actions/setup-python-uv":
+                    field = "uv-version"
+                else:
                     continue
                 seen += 1
                 indentation = len(line) - len(line.lstrip())
@@ -132,7 +137,7 @@ class WorkflowSecurityTests(unittest.TestCase):
                     block.append(following)
                 self.assertRegex(
                     "\n".join(block),
-                    rf"(?m)^\s+version:\s*[\"']{re.escape(UV_VERSION)}[\"']\s*$",
+                    rf"(?m)^\s+{field}:\s*[\"']{re.escape(UV_VERSION)}[\"']\s*$",
                     f"setup-uv does not pin uv {UV_VERSION} in {path}",
                 )
         self.assertGreater(seen, 0)
